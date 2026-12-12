@@ -1,7 +1,19 @@
 [[news]]
-date = "2025-11"
-content = "Our work has Won the National award 🎉 see https://github.com/brandon-lee-bo/fpgachina2025_47488"
+date = "2026.10"
+content = "Our paper **FlexVector** has been published in *IEEE Transactions on Computers* (Vol. 75, No. 12, Dec. 2026). [[IEEE Xplore](https://ieeexplore.ieee.org/document/11733576)] [[arXiv](https://arxiv.org/pdf/2604.10113)]"
 
 [[news]]
-date = "2023-09"
-content = "Starting my University life at the South China University of Technology"
+date = "2026.08"
+content = "Started my Fall 2026 exchange semester at HKUST and joined the FACT Lab as a research intern."
+
+[[news]]
+date = "2025.11"
+content = "Won a National Award at the National College Student FPGA / Chip and System Design Competition. [[GitHub](https://github.com/brandon-lee-bo/fpgachina2025_47488)]"
+
+[[news]]
+date = "2025.08"
+content = "Received the Best Poster Award at the Westlake University Summer Research Program."
+
+[[news]]
+date = "2023.09"
+content = "Started B.Eng. studies in Microelectronics Science and Engineering at South China University of Technology."

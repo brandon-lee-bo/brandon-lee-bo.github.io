@@ -1,69 +1,66 @@
 [site]
 title = "Bohan Li"
-description = "Undergraduate student at the South China University of Technology."
+description = "Undergraduate student at South China University of Technology and visiting research intern at FACT Lab, HKUST."
 favicon = "/favicon.svg"
-last_updated = "November 18, 2025"
+last_updated = "December 2026"
 
 [author]
 name = "Bohan Li"
 title = "Undergraduate Student"
-institution = "University of South China University of Technology"
-avatar = "/bio.jpg"
+institution = "South China University of Technology"
+secondary_affiliation = "Visiting Intern, FACT Lab, HKUST"
+avatar = "/avatar.jpg"
 
 [social]
-# Contact information (leave blank or delete to hide)
-
-email = "leebrandon@163.com"
-location = "Guangzhou, China"
-location_url = "https://maps.app.goo.gl/BitDBmrk991FQPx16"
-location_details = [
-  "Microelectronic Building,",
-  "Pan yu, Guangzhou, China"
-]
-google_scholar = "https://scholar.google.com"
-orcid = "https://orcid.org"
+email = "milbh_brandon@mail.scut.edu.cn"
+location = "Guangzhou / Hong Kong"
+google_scholar = "https://scholar.google.com/citations?user=Vdr0_eEAAAAJ&hl=en"
 github = "https://github.com/brandon-lee-bo"
 linkedin = "https://www.linkedin.com/in/bohan-li-548354387/"
+cv = "/cv"
 
 [features]
-# Show a like button on the about page
-enable_likes = true
-
-# Display all subpages on a single page
+enable_likes = false
 enable_one_page_mode = false
 
 [[navigation]]
 title = "About"
-type = "page"
+type = "section"
 target = "about"
-href = "/"
+href = "/#about"
+
+[[navigation]]
+title = "News"
+type = "section"
+target = "news"
+href = "/#news"
 
 [[navigation]]
 title = "Publications"
-type = "page"
+type = "section"
 target = "publications"
-href = "/publications"
+href = "/#publications"
+
+[[navigation]]
+title = "Experience"
+type = "section"
+target = "experience"
+href = "/#experience"
+
+[[navigation]]
+title = "Education"
+type = "section"
+target = "education"
+href = "/#education"
+
+[[navigation]]
+title = "Awards"
+type = "section"
+target = "awards"
+href = "/#awards"
 
 [[navigation]]
 title = "CV"
 type = "page"
 target = "cv"
 href = "/cv"
-
-[[navigation]]
-title = "Skill Group"
-type = "page"
-target = "skills"
-href = "/skills"
-
-[[navigation]]
-title = "Prompt"
-type = "page"
-target = "prompts"
-href = "/prompts"
-
-[[navigation]]
-title = "Blog"
-type = "page"
-target = "blog"
-href = "/blog"

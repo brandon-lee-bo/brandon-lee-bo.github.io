@@ -96,18 +96,18 @@ export default async function CollectionItemPage({ params }: { params: Promise<{
     };
 
     return (
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="mb-6">
-                <Link href={`${config.basePath}/`} className="inline-flex text-sm font-medium text-accent hover:underline">
+                <Link href={`${config.basePath}/`} className="inline-flex text-sm text-accent hover:text-accent-dark hover:underline">
                     Back to {config.title}
                 </Link>
             </div>
             {slug === 'skills' || slug === 'prompts' ? (
                 <article>
-                    <header className="mb-6">
-                        <h1 className="mb-3 font-serif text-4xl font-bold text-primary">{entry.title}</h1>
+                    <header className="mb-6 pb-3 border-b border-neutral-200">
+                        <h1 className="mb-2 text-2xl font-semibold tracking-tight text-primary">{entry.title}</h1>
                         {entry.description && (
-                            <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-500">
+                            <p className="text-sm leading-relaxed text-neutral-600">
                                 {entry.description}
                             </p>
                         )}

@@ -13,6 +13,7 @@ export interface SiteConfig {
         name: string;
         title: string;
         institution: string;
+        secondary_affiliation?: string;
         avatar: string;
     };
     social: {
@@ -24,6 +25,7 @@ export interface SiteConfig {
         orcid?: string;
         github?: string;
         linkedin?: string;
+        cv?: string;
         [key: string]: string | string[] | undefined;
     };
     features: {

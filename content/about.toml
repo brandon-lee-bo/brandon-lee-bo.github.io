@@ -3,26 +3,44 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Hardware-Software Co-Design",
-  "Efficient AI Hardware & Accelerators",
-  "AI for Architecture"
+  "Hardware-Software Co-Design for AI",
+  "Embodied AI",
+  "Diffusion Models"
 ]
 
 [[sections]]
 id = "about"
 type = "markdown"
 source = "bio.md"
-title = "About"
-
-[[sections]]
-id = "featured_publications"
-type = "publications"
-title = "Publications"
-filter = "selected"
-limit = 5
+title = "About Me"
 
 [[sections]]
 id = "news"
 type = "list"
 title = "News"
 source = "news.toml"
+
+[[sections]]
+id = "publications"
+type = "publications"
+title = "Publications"
+filter = "selected"
+limit = 10
+
+[[sections]]
+id = "experience"
+type = "markdown"
+source = "experience.md"
+title = "Research Experience"
+
+[[sections]]
+id = "education"
+type = "markdown"
+source = "education.md"
+title = "Education"
+
+[[sections]]
+id = "awards"
+type = "markdown"
+source = "awards.md"
+title = "Honors & Awards"
