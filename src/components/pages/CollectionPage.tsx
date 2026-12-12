@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CollectionItem, CollectionPageConfig } from '@/types/page';
+import { renderTextWithLinks } from '@/lib/utils';
 
 function groupedItems(items: CollectionItem[]): Array<[string, CollectionItem[]]> {
   const groups = new Map<string, CollectionItem[]>();
@@ -79,7 +80,9 @@ export default function CollectionPage({
       <div className="pb-3 mb-6 border-b border-neutral-200">
         <h1 className="text-2xl font-semibold tracking-tight text-primary">{config.title}</h1>
         {config.description && (
-          <p className="text-sm text-neutral-600 mt-1 max-w-2xl">{config.description}</p>
+          <p className="text-sm text-neutral-600 mt-1 max-w-2xl">
+            {renderTextWithLinks(config.description)}
+          </p>
         )}
       </div>
 

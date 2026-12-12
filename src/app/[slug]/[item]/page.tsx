@@ -13,11 +13,6 @@ const COLLECTIONS = {
         title: 'Skills',
         basePath: '/skills',
     },
-    prompts: {
-        directory: 'prompt',
-        title: 'Prompt',
-        basePath: '/prompts',
-    },
     blog: {
         directory: 'blog',
         title: 'Blog',

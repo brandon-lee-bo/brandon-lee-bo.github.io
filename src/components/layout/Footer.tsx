@@ -19,10 +19,6 @@ export default function Footer({ authorName = 'Bohan Li', lastUpdated }: FooterP
               Skills
             </Link>
             <span aria-hidden="true">·</span>
-            <Link href="/prompts" className="hover:text-neutral-600 transition-colors">
-              Prompts
-            </Link>
-            <span aria-hidden="true">·</span>
             <Link href="/blog" className="hover:text-neutral-600 transition-colors">
               Notes
             </Link>

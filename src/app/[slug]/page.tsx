@@ -15,7 +15,7 @@ import {
 } from '@/types/page';
 import { Metadata } from 'next';
 
-const KNOWN_SUBPAGES = ['publications', 'cv', 'skills', 'prompts', 'blog'];
+const KNOWN_SUBPAGES = ['publications', 'cv', 'skills', 'blog'];
 
 export function generateStaticParams() {
   const config = getConfig();
