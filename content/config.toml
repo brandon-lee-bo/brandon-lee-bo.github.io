@@ -22,7 +22,7 @@ cv = "/cv"
 [features]
 enable_likes = false
 enable_one_page_mode = false
-visitor_map_src = ""
+visitor_map_src = "https://mapmyvisitors.com/map.js?cl=faf5f5&w=a&t=n&d=ipmUbf6sDUWTvt-iOwE_77yjH9ZS7tKHNqhs7AwcO2s&co=b397ed"
 clustrmaps_id = ""
 
 [[navigation]]
