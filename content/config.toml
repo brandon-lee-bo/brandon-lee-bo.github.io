@@ -30,16 +30,16 @@ target = "about"
 href = "/#about"
 
 [[navigation]]
-title = "News"
-type = "section"
-target = "news"
-href = "/#news"
-
-[[navigation]]
 title = "Publications"
 type = "section"
 target = "publications"
 href = "/#publications"
+
+[[navigation]]
+title = "News"
+type = "section"
+target = "news"
+href = "/#news"
 
 [[navigation]]
 title = "Experience"
