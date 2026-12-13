@@ -54,12 +54,6 @@ target = "education"
 href = "/#education"
 
 [[navigation]]
-title = "Awards"
-type = "section"
-target = "awards"
-href = "/#awards"
-
-[[navigation]]
 title = "CV"
 type = "page"
 target = "cv"

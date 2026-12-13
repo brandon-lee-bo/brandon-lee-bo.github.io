@@ -1,4 +1,0 @@
-- **2025** — Best Poster Award, Westlake University Summer Research Program
-- **2024, 2025** — National First & Third Prize, College Student Chip and System Design / FPGA Innovation Competition
-- **2024** — National Third Prize & South China First Prize, College IC Innovation Competition
-- **2024, 2025** — Second-Class Scholarship, South China University of Technology

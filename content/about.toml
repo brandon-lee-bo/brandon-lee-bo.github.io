@@ -38,9 +38,3 @@ id = "education"
 type = "markdown"
 source = "education.md"
 title = "Education"
-
-[[sections]]
-id = "awards"
-type = "markdown"
-source = "awards.md"
-title = "Honors & Awards"
