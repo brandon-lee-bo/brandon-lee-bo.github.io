@@ -1,7 +1,7 @@
 [site]
 title = "Bohan Li"
 description = "Undergraduate student at South China University of Technology and visiting research intern at FACT Lab, HKUST."
-favicon = "/favicon.svg"
+favicon = "/favicon.svg?v=2"
 last_updated = "December 2026"
 
 [author]
