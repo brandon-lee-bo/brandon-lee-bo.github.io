@@ -1,28 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #1f2937;
+  /* Morandi Academic Palette — warm alabaster paper, slate blue, sage, dusty clay */
+  --background: #faf9f6;
+  --foreground: #3f4247;
 
-  /* Restrained academic palette */
-  --primary: #111827;
-  --primary-light: #374151;
-  --primary-dark: #030712;
-  --accent: #1e4b7a;
-  --accent-light: #2b5f94;
-  --accent-dark: #15365a;
+  --primary: #26282a;
+  --primary-light: #4a4d52;
+  --primary-dark: #181a1c;
 
-  /* Neutrals */
-  --neutral-50: #f9fafb;
-  --neutral-100: #f3f4f6;
-  --neutral-200: #e5e7eb;
-  --neutral-300: #d1d5db;
-  --neutral-400: #9ca3af;
-  --neutral-500: #6b7280;
-  --neutral-600: #4b5563;
-  --neutral-700: #374151;
-  --neutral-800: #1f2937;
-  --neutral-900: #111827;
+  --accent: #536d82;        /* Morandi Slate Blue */
+  --accent-light: #6d869b;
+  --accent-dark: #3d5467;
+
+  --morandi-sage: #67786d;  /* Morandi Muted Sage */
+  --morandi-clay: #947162;  /* Morandi Dusty Clay */
+  --morandi-sand: #f2efe9;  /* Warm Linen Surface */
+
+  /* Warm stone neutrals */
+  --neutral-50: #f4f1ec;
+  --neutral-100: #ece8e0;
+  --neutral-200: #e3ded4;
+  --neutral-300: #d2ccc0;
+  --neutral-400: #a6a197;
+  --neutral-500: #7a766e;
+  --neutral-600: #5c5953;
+  --neutral-700: #424448;
+  --neutral-800: #2e3033;
+  --neutral-900: #202224;
 }
 
 @theme inline {
@@ -34,6 +39,9 @@
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
   --color-accent-dark: var(--accent-dark);
+  --color-sage: var(--morandi-sage);
+  --color-clay: var(--morandi-clay);
+  --color-sand: var(--morandi-sand);
 
   --color-neutral-50: var(--neutral-50);
   --color-neutral-100: var(--neutral-100);
@@ -67,6 +75,24 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Subtle section heading underline with Morandi clay hairline accent */
+.section-heading {
+  position: relative;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 2.25rem;
+  height: 2px;
+  background-color: var(--morandi-clay);
+}
+
 /* CV page typography */
 .cv-content {
   font-size: 0.95rem;
@@ -81,6 +107,7 @@ body {
   font-size: 2rem;
   letter-spacing: 0.02em;
   line-height: 1.15;
+  color: var(--primary);
 }
 
 .cv-content > h1:first-child + p {
@@ -97,10 +124,10 @@ body {
   border-bottom: 1px solid var(--neutral-300);
   text-transform: uppercase;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--primary);
+  letter-spacing: 0.06em;
+  color: var(--morandi-sage);
 }
 
 .cv-content h3 {

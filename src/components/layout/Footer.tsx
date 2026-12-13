@@ -7,7 +7,7 @@ interface FooterProps {
 
 export default function Footer({ authorName = 'Bohan Li', lastUpdated }: FooterProps) {
   return (
-    <footer className="border-t border-neutral-200 bg-white mt-16">
+    <footer className="border-t border-neutral-200 bg-background mt-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-neutral-500">
           <p>

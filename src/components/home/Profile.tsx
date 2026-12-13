@@ -1,14 +1,21 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteConfig } from '@/lib/config';
+import VisitorMap from '@/components/home/VisitorMap';
 
 interface ProfileProps {
   author: SiteConfig['author'];
   social: SiteConfig['social'];
+  features?: SiteConfig['features'];
   researchInterests?: string[];
 }
 
-export default function Profile({ author, social, researchInterests }: ProfileProps) {
+export default function Profile({
+  author,
+  social,
+  features,
+  researchInterests,
+}: ProfileProps) {
   return (
     <aside className="lg:sticky lg:top-20">
       {/* Portrait & Identity */}
@@ -28,7 +35,7 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
           <h1 className="text-2xl font-semibold tracking-tight text-primary leading-snug">
             {author.name}
           </h1>
-          <p className="text-sm text-neutral-700 mt-1">{author.title}</p>
+          <p className="text-sm text-sage font-medium mt-1">{author.title}</p>
           <p className="text-sm text-neutral-600 mt-0.5 leading-snug">{author.institution}</p>
           {author.secondary_affiliation && (
             <p className="text-sm text-neutral-600 mt-0.5 leading-snug">
@@ -117,16 +124,25 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
       {/* Research Interests */}
       {researchInterests && researchInterests.length > 0 && (
         <div className="mt-5 pt-4 border-t border-neutral-200">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-sage mb-2">
             Research Interests
           </h2>
           <ul className="space-y-1 text-sm text-neutral-700">
             {researchInterests.map((interest, index) => (
-              <li key={index}>{interest}</li>
+              <li key={index} className="flex items-baseline gap-2">
+                <span className="text-clay text-xs" aria-hidden="true">–</span>
+                <span>{interest}</span>
+              </li>
             ))}
           </ul>
         </div>
       )}
+
+      {/* Compact Visitor Map */}
+      <VisitorMap
+        scriptSrc={features?.visitor_map_src}
+        clustrmapsId={features?.clustrmaps_id}
+      />
     </aside>
   );
 }

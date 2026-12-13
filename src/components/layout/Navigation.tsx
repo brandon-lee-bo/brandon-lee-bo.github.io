@@ -16,7 +16,7 @@ export default function Navigation({ items, siteTitle }: NavigationProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200">
+    <header className="sticky top-0 z-40 bg-background/95 border-b border-neutral-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           <Link
@@ -38,8 +38,8 @@ export default function Navigation({ items, siteTitle }: NavigationProps) {
               const linkClass = cn(
                 'text-sm transition-colors',
                 isPageActive
-                  ? 'font-medium text-primary underline underline-offset-4'
-                  : 'text-neutral-600 hover:text-primary'
+                  ? 'font-medium text-primary underline decoration-clay decoration-2 underline-offset-4'
+                  : 'text-neutral-600 hover:text-accent'
               );
 
               if (isSection && isHome) {
@@ -75,7 +75,7 @@ export default function Navigation({ items, siteTitle }: NavigationProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-neutral-200 bg-white px-4 py-2 space-y-1"
+          className="md:hidden border-t border-neutral-200 bg-background px-4 py-2 space-y-1"
         >
           {items.map((item) => {
             const isSection = item.type === 'section';

@@ -14,7 +14,7 @@ interface NewsProps {
 export default function News({ id, items, title = 'News' }: NewsProps) {
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="text-xl font-semibold tracking-tight text-primary pb-2 mb-4 border-b border-neutral-200">
+      <h2 className="section-heading text-xl font-semibold tracking-tight text-primary">
         {title}
       </h2>
       <ul className="space-y-2.5">
@@ -23,7 +23,7 @@ export default function News({ id, items, title = 'News' }: NewsProps) {
             key={index}
             className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-4 text-[15px] text-neutral-700 leading-relaxed"
           >
-            <span className="font-mono text-xs text-neutral-500 sm:w-16 flex-shrink-0">
+            <span className="font-mono text-xs text-clay sm:w-16 flex-shrink-0">
               {item.date}
             </span>
             <div className="min-w-0">

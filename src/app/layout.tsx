@@ -47,7 +47,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href={config.site.favicon} type="image/svg+xml" />
       </head>
-      <body className="font-sans antialiased bg-white text-neutral-800">
+      <body className="font-sans antialiased bg-background text-foreground">
         <Navigation items={config.navigation} siteTitle={config.site.title} />
         <main className="min-h-[calc(100vh-8rem)]">{children}</main>
         <Footer

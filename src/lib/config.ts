@@ -31,6 +31,7 @@ export interface SiteConfig {
     features: {
         enable_likes: boolean;
         enable_one_page_mode?: boolean;
+        visitor_map_src?: string;
         clustrmaps_id?: string;
     };
     navigation: Array<{

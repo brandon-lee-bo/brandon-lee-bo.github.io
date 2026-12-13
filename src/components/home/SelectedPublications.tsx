@@ -56,7 +56,13 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
           <p className="text-sm text-neutral-700 leading-relaxed mb-1">
             {pub.authors.map((author, idx) => (
               <span key={idx}>
-                <span className={author.isHighlighted ? 'font-semibold text-primary' : ''}>
+                <span
+                  className={
+                    author.isHighlighted
+                      ? 'font-semibold text-primary underline decoration-clay/60 underline-offset-4'
+                      : ''
+                  }
+                >
                   {author.name}
                 </span>
                 {author.isCoAuthor && <sup className="text-neutral-500">†</sup>}
@@ -66,7 +72,7 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
             ))}
           </p>
 
-          <p className="text-sm italic text-neutral-600 mb-2">
+          <p className="text-sm italic text-sage mb-2.5">
             {venueParts.join(', ')}
           </p>
 
@@ -135,13 +141,13 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
           </div>
 
           {showAbstract && pub.abstract && (
-            <div className="mt-3 p-3.5 border-l-2 border-neutral-300 bg-neutral-50/70 text-sm text-neutral-700 leading-relaxed">
+            <div className="mt-3 p-3.5 border-l-2 border-clay bg-sand text-sm text-neutral-700 leading-relaxed">
               {pub.abstract}
             </div>
           )}
 
           {showBibtex && pub.bibtex && (
-            <div className="relative mt-3 p-3.5 border border-neutral-200 bg-neutral-50/70">
+            <div className="relative mt-3 p-3.5 border border-neutral-200 bg-sand">
               <pre className="text-xs text-neutral-700 overflow-x-auto whitespace-pre-wrap font-mono pr-14">
                 {pub.bibtex}
               </pre>
@@ -192,7 +198,7 @@ export default function SelectedPublications({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 mb-3 border-b border-neutral-200">
+      <div className="section-heading flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl font-semibold tracking-tight text-primary">{title}</h2>
         {hasMarkers && (
           <span className="text-xs text-neutral-500">

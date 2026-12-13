@@ -22,6 +22,8 @@ cv = "/cv"
 [features]
 enable_likes = false
 enable_one_page_mode = false
+visitor_map_src = ""
+clustrmaps_id = ""
 
 [[navigation]]
 title = "About"

@@ -9,7 +9,7 @@ interface AboutProps {
 export default function About({ id, content, title = 'About' }: AboutProps) {
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="text-xl font-semibold tracking-tight text-primary pb-2 mb-4 border-b border-neutral-200">
+      <h2 className="section-heading text-xl font-semibold tracking-tight text-primary">
         {title}
       </h2>
       <div className="text-[15px] text-neutral-700 leading-relaxed">
