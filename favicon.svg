@@ -1,22 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
-  <rect x="2" y="2" width="96" height="96" rx="22" fill="#faf9f6" stroke="#e3ded4" stroke-width="3"/>
-  <!-- Gracefully tapered curved goat horns (Morandi dusty clay) -->
-  <path d="M43 33 C39 19, 27 11, 14 19 C22 19, 31 24, 34 36 Z" fill="#947162"/>
-  <path d="M57 33 C61 19, 73 11, 86 19 C78 19, 69 24, 66 36 Z" fill="#947162"/>
-  <!-- Pointed goat ears -->
-  <path d="M33 41 C22 39, 14 43, 12 49 C19 52, 27 51, 34 48 Z" fill="#3d5467"/>
-  <path d="M67 41 C78 39, 86 43, 88 49 C81 52, 73 51, 66 48 Z" fill="#3d5467"/>
-  <!-- Smooth tapered goatee beard -->
-  <path d="M44 73 Q50 93 50 93 Q50 93 56 73 Z" fill="#947162"/>
-  <!-- Head & tapered muzzle (Morandi slate blue) -->
-  <path d="M32 37 C32 29, 68 29, 68 37 L64 58 C62 69, 57 77, 50 77 C43 77, 38 69, 36 58 Z" fill="#536d82"/>
-  <!-- Eyes with dark pupils -->
-  <circle cx="42" cy="49" r="3.8" fill="#faf9f6"/>
-  <circle cx="42.4" cy="49.2" r="2" fill="#26282a"/>
-  <circle cx="58" cy="49" r="3.8" fill="#faf9f6"/>
-  <circle cx="57.6" cy="49.2" r="2" fill="#26282a"/>
-  <!-- Snout & nose -->
-  <ellipse cx="50" cy="65.5" rx="9" ry="6.2" fill="#f2efe9"/>
-  <path d="M46 64 Q50 67.8 54 64" fill="none" stroke="#26282a" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M50 66.5 L50 69.5" stroke="#26282a" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 928 928" role="img" aria-labelledby="title desc">
+  <title id="title">Bohan Li</title>
+  <desc id="desc">Minimalist goat silhouette and terminal prompt on an ivory tile.</desc>
+  <defs>
+    <clipPath id="tile-clip">
+      <rect x="64" y="64" width="896" height="896" rx="192" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded ivory tile matching Herdr aesthetic -->
+  <rect x="64" y="64" width="896" height="896" rx="192" fill="#f4f1e9" />
+  <rect x="65" y="65" width="894" height="894" rx="191" fill="none" stroke="#c9c6bd" stroke-width="2" />
+  <rect x="69" y="69" width="886" height="886" rx="187" fill="none" stroke="#fffefa" stroke-opacity="0.5" stroke-width="2" />
+
+  <g clip-path="url(#tile-clip)">
+    <!-- Background (far) swept-back goat horn -->
+    <path d="M350 264
+             C388 182, 492 126, 634 134
+             C560 158, 492 198, 444 252
+             C412 248, 378 252, 350 264
+             Z"
+          fill="#303438" />
+
+    <!-- Main goat silhouette (sleek goat head, pointed goatee beard, clean neck & back) -->
+    <path d="M442 280
+             C364 282, 276 318, 206 382
+             C164 420, 136 462, 140 500
+             C144 538, 178 564, 228 570
+             C244 572, 256 572, 266 575
+             C252 622, 256 676, 294 720
+             C304 684, 322 652, 350 622
+             C364 608, 380 604, 396 616
+             C448 654, 480 732, 506 832
+             C520 886, 528 928, 534 960
+             L960 960
+             L960 470
+             C892 426, 800 404, 704 416
+             C646 424, 596 420, 560 392
+             C526 364, 496 280, 442 280
+             Z"
+          fill="#303438" />
+
+    <!-- Smooth ivory negative-space cutout under foreground horn -->
+    <path d="M448 290
+             C484 206, 594 146, 756 164
+             C810 170, 860 192, 892 224
+             C822 214, 748 224, 676 258
+             C618 286, 568 324, 534 362
+             C506 336, 478 310, 448 290
+             Z"
+          fill="#f4f1e9" stroke="#f4f1e9" stroke-width="46" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Foreground swept-back scimitar goat horn -->
+    <path d="M448 290
+             C484 206, 594 146, 756 164
+             C810 170, 860 192, 892 224
+             C822 214, 748 224, 676 258
+             C618 286, 568 324, 534 362
+             C506 336, 478 310, 448 290
+             Z"
+          fill="#303438" />
+
+    <!-- Smooth ivory negative-space cutout around teardrop pointed goat ear -->
+    <path d="M532 418
+             C558 370, 650 342, 738 366
+             C696 426, 610 462, 540 444
+             C524 440, 524 430, 532 418
+             Z"
+          fill="#f4f1e9" stroke="#f4f1e9" stroke-width="40" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Sleek almond/teardrop pointed goat ear -->
+    <path d="M532 418
+             C558 370, 650 342, 738 366
+             C696 426, 610 462, 540 444
+             C524 440, 524 430, 532 418
+             Z"
+          fill="#303438" />
+
+    <!-- Negative-space ivory terminal prompt "> -" matching Herdr style -->
+    <path d="M300 374 L362 418 L300 462"
+          fill="none" stroke="#f4f1e9" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="404" y1="418" x2="466" y2="418"
+          stroke="#f4f1e9" stroke-width="34" stroke-linecap="round" />
+  </g>
 </svg>
