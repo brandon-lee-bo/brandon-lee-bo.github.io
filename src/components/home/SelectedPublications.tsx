@@ -45,7 +45,7 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
       <div
         className={cn(
           'grid gap-6 items-start',
-          pub.preview ? 'md:grid-cols-[minmax(230px,2fr)_minmax(0,3fr)]' : ''
+          pub.preview ? 'md:grid-cols-[205px_minmax(0,1fr)]' : ''
         )}
       >
         {pub.preview && (
@@ -57,7 +57,7 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
               aria-label={`Enlarge figure for ${pub.title}`}
             >
               {pub.badge && (
-                <span className="absolute top-2.5 -left-1.5 z-10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white bg-accent-dark shadow-sm rounded-[2px] pointer-events-none">
+                <span className="absolute top-2 -left-1.5 z-10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white bg-[#2563eb] shadow-sm rounded-[2px] pointer-events-none">
                   {pub.badge}
                 </span>
               )}
