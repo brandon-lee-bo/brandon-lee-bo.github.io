@@ -72,6 +72,23 @@ export default function Profile({
         </div>
       </div>
 
+      {/* Research Interests */}
+      {researchInterests && researchInterests.length > 0 && (
+        <div className="mt-5 pt-4 border-t border-neutral-200">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-sage mb-2">
+            Research Interests
+          </h2>
+          <ul className="space-y-1 text-sm text-neutral-700">
+            {researchInterests.map((interest, index) => (
+              <li key={index} className="flex items-baseline gap-2">
+                <span className="text-clay text-xs" aria-hidden="true">–</span>
+                <span>{interest}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* Location & Contact with crisp icons */}
       <div className="mt-5 pt-4 border-t border-neutral-200 space-y-2 text-sm text-neutral-700">
         {social.location && (
@@ -160,23 +177,6 @@ export default function Profile({
           )}
         </ul>
       </div>
-
-      {/* Research Interests */}
-      {researchInterests && researchInterests.length > 0 && (
-        <div className="mt-5 pt-4 border-t border-neutral-200">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-sage mb-2">
-            Research Interests
-          </h2>
-          <ul className="space-y-1 text-sm text-neutral-700">
-            {researchInterests.map((interest, index) => (
-              <li key={index} className="flex items-baseline gap-2">
-                <span className="text-clay text-xs" aria-hidden="true">–</span>
-                <span>{interest}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       {/* Compact Visitor Map */}
       <VisitorMap
