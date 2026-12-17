@@ -43,6 +43,7 @@ export interface Publication {
   featured?: boolean;
   selected?: boolean;
   preview?: string;
+  badge?: string;
   summary?: string;
   researchArea: ResearchArea;
   description?: string;

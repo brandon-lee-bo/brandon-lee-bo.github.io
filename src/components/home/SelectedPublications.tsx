@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { X, ZoomIn } from 'lucide-react';
 import { Publication } from '@/types/publication';
 import { cn } from '@/lib/utils';
 
@@ -13,6 +14,16 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
   const [showAbstract, setShowAbstract] = useState(false);
   const [showBibtex, setShowBibtex] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [showLightbox, setShowLightbox] = useState(false);
+
+  useEffect(() => {
+    if (!showLightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowLightbox(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showLightbox]);
 
   const venueParts = [
     pub.journal || pub.conference,
@@ -30,13 +41,45 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
   };
 
   return (
-    <article className="py-4 first:pt-1 border-b border-neutral-200 last:border-b-0">
+    <article className="py-5 first:pt-2 border-b border-neutral-200 last:border-b-0">
       <div
         className={cn(
           'grid gap-6 items-start',
-          pub.preview ? 'lg:grid-cols-[minmax(0,3fr)_minmax(280px,2fr)]' : ''
+          pub.preview ? 'md:grid-cols-[minmax(230px,2fr)_minmax(0,3fr)]' : ''
         )}
       >
+        {pub.preview && (
+          <div className="relative pl-1.5">
+            <button
+              type="button"
+              onClick={() => setShowLightbox(true)}
+              className="group relative block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              aria-label={`Enlarge figure for ${pub.title}`}
+            >
+              {pub.badge && (
+                <span className="absolute top-2.5 -left-1.5 z-10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white bg-accent-dark shadow-sm rounded-[2px] pointer-events-none">
+                  {pub.badge}
+                </span>
+              )}
+              <div className="relative aspect-[4/3] overflow-hidden border border-neutral-200 bg-white shadow-[2px_3px_10px_rgba(38,40,42,0.08)] transition-all duration-300 group-hover:shadow-[4px_8px_18px_rgba(38,40,42,0.16)] group-hover:border-accent/60">
+                <Image
+                  src={`/papers/${pub.preview}`}
+                  alt={pub.title}
+                  fill
+                  className="object-contain p-1.5 transition-transform duration-300 ease-out group-hover:scale-[1.06]"
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2 right-2 flex items-center justify-center w-7 h-7 rounded-full bg-primary/75 text-white opacity-0 scale-90 transition-all duration-200 group-hover:opacity-100 group-hover:scale-100"
+                >
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </button>
+          </div>
+        )}
+
         <div className="min-w-0">
           <h3 className="text-[16px] font-semibold text-primary leading-snug mb-1.5">
             {pub.url ? (
@@ -162,21 +205,43 @@ export function PublicationEntry({ pub }: PublicationItemProps) {
             </div>
           )}
         </div>
+      </div>
 
-        {pub.preview && (
-          <div className="lg:order-last">
-            <div className="relative aspect-[4/3] overflow-hidden border border-neutral-200 bg-white">
-              <Image
+      {showLightbox && pub.preview && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={pub.title}
+          onClick={() => setShowLightbox(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-[2px] p-4 sm:p-8 cursor-zoom-out"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full bg-white rounded-sm shadow-2xl p-3 sm:p-5 cursor-default"
+          >
+            <button
+              type="button"
+              onClick={() => setShowLightbox(false)}
+              aria-label="Close enlarged figure"
+              className="absolute -top-3.5 -right-3.5 flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white shadow-md hover:bg-accent-dark cursor-pointer transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <div className="flex items-center justify-center max-h-[80vh] overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={`/papers/${pub.preview}`}
                 alt={pub.title}
-                fill
-                className="object-contain p-1.5"
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="max-h-[78vh] w-auto max-w-full object-contain"
               />
             </div>
+            <p className="mt-3 text-center text-xs sm:text-sm text-neutral-600">
+              {pub.badge ? `[${pub.badge}] ` : ''}
+              {pub.title}
+            </p>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </article>
   );
 }

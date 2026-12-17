@@ -59,8 +59,9 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
     // Parse selected field (convert string to boolean)
     const selected = tags.selected === 'true' || tags.selected === 'yes';
 
-    // Parse preview field (remove braces if present)
+    // Parse preview and badge fields (remove braces if present)
     const preview = tags.preview?.replace(/[{}]/g, '');
+    const badge = cleanBibTeXString(tags.badge) || undefined;
 
     // Create publication object
     const publication: Publication = {
@@ -90,9 +91,10 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
       description: cleanBibTeXString(tags.description || tags.note),
       selected,
       preview,
+      badge,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'pdfUrl', 'pdfurl', 'statusNote']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'badge', 'description', 'keywords', 'code', 'pdfUrl', 'pdfurl', 'statusNote']),
     };
 
     // Clean up undefined fields
