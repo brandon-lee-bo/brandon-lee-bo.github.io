@@ -54,10 +54,12 @@ function officialSkillContent(content: string, rawContent: string, title: string
 
 export function generateStaticParams() {
     return Object.entries(COLLECTIONS).flatMap(([slug, config]) =>
-        getCollectionItems(config.directory).map((entry) => ({
-            slug,
-            item: entry.slug,
-        }))
+        getCollectionItems(config.directory)
+            .filter((entry) => !entry.href)
+            .map((entry) => ({
+                slug,
+                item: entry.slug,
+            }))
     );
 }
 

@@ -116,6 +116,7 @@ export function getCollectionItems(directory: string): CollectionItem[] {
                     category: stringValue(data.category),
                     date: stringValue(data.date),
                     image: stringValue(data.image),
+                    href: stringValue(data.href),
                     tags: arrayValue(data.tags),
                     source,
                     content,

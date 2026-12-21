@@ -44,6 +44,7 @@ export interface CollectionItem {
     category?: string;
     date?: string;
     image?: string;
+    href?: string;
     tags: string[];
     source: string;
     content: string;

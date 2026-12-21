@@ -1,5 +1,5 @@
 type = "collection"
 title = "Blog"
-description = "Notes, reflections, and occasional life updates."
+description = "Interactive visual guides, research notes, and occasional reflections."
 directory = "blog"
 basePath = "/blog"

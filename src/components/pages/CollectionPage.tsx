@@ -96,37 +96,57 @@ export default function CollectionPage({
                 {category}
               </h2>
               <div className="divide-y divide-neutral-200">
-                {groupItems.map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={`${config.basePath}/${item.slug}/`}
-                    className="group grid py-4 gap-4 md:grid-cols-[160px_1fr] items-start"
-                  >
-                    <div className="h-[110px] border border-neutral-200 bg-neutral-50 overflow-hidden">
-                      <CollectionVisual item={item} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-neutral-500">
-                        {item.type && <span>{item.type}</span>}
-                        {item.type && item.date && <span aria-hidden="true">·</span>}
-                        {item.date && <span className="font-mono">{item.date}</span>}
+                {groupItems.map((item) => {
+                  const cardContent = (
+                    <>
+                      <div className="h-[110px] border border-neutral-200 bg-neutral-50 overflow-hidden">
+                        <CollectionVisual item={item} />
                       </div>
-                      <h3 className="mb-1 text-base font-semibold text-primary group-hover:text-accent group-hover:underline">
-                        {item.title}
-                      </h3>
-                      {item.description && (
-                        <p className="line-clamp-3 text-sm leading-relaxed text-neutral-600">
-                          {item.description}
-                        </p>
-                      )}
-                      {item.tags.length > 0 && (
-                        <p className="mt-2 text-xs text-neutral-500">
-                          {item.tags.slice(0, 5).join(' · ')}
-                        </p>
-                      )}
-                    </div>
-                  </Link>
-                ))}
+                      <div className="min-w-0">
+                        <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+                          {item.type && <span>{item.type}</span>}
+                          {item.type && item.date && <span aria-hidden="true">·</span>}
+                          {item.date && <span className="font-mono">{item.date}</span>}
+                        </div>
+                        <h3 className="mb-1 text-base font-semibold text-primary group-hover:text-accent group-hover:underline">
+                          {item.title}
+                        </h3>
+                        {item.description && (
+                          <p className="line-clamp-3 text-sm leading-relaxed text-neutral-600">
+                            {item.description}
+                          </p>
+                        )}
+                        {item.tags.length > 0 && (
+                          <p className="mt-2 text-xs text-neutral-500">
+                            {item.tags.slice(0, 5).join(' · ')}
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  );
+
+                  if (item.href) {
+                    return (
+                      <a
+                        key={item.slug}
+                        href={item.href}
+                        className="group grid py-4 gap-4 md:grid-cols-[160px_1fr] items-start"
+                      >
+                        {cardContent}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.slug}
+                      href={`${config.basePath}/${item.slug}/`}
+                      className="group grid py-4 gap-4 md:grid-cols-[160px_1fr] items-start"
+                    >
+                      {cardContent}
+                    </Link>
+                  );
+                })}
               </div>
             </section>
           ))}
