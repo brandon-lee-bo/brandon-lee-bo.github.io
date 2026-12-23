@@ -126,6 +126,17 @@ export default function CollectionPage({
                   );
 
                   if (item.href) {
+                    if (item.href.startsWith('/')) {
+                      return (
+                        <Link
+                          key={item.slug}
+                          href={item.href}
+                          className="group grid py-4 gap-4 md:grid-cols-[160px_1fr] items-start"
+                        >
+                          {cardContent}
+                        </Link>
+                      );
+                    }
                     return (
                       <a
                         key={item.slug}
