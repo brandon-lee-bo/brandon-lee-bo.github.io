@@ -122,6 +122,12 @@ export function getCollectionItems(directory: string): CollectionItem[] {
                     content,
                     rawContent: raw,
                 };
+            })
+            .sort((a, b) => {
+                if (a.date && b.date && a.date !== b.date) {
+                    return b.date.localeCompare(a.date);
+                }
+                return a.source.localeCompare(b.source);
             });
     } catch (error) {
         console.error(`Error loading collection ${directory}:`, error);
